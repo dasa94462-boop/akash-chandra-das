@@ -1,0 +1,294 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user account and portal role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 500 },
+        "role": { "type": "string", "enum": ["admin", "patient"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "createdAt", "updatedAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized dental chamber clinician or administrator.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "addedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "addedBy", "createdAt"]
+    },
+    "Patient": {
+      "title": "Patient",
+      "description": "Dental chamber patient record including medical alerts and portal email link.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "patientEmail": { "type": "string", "maxLength": 200 },
+        "dateOfBirth": { "type": "string", "maxLength": 20 },
+        "gender": { "type": "string", "enum": ["female", "male", "other", "unspecified"] },
+        "bloodGroup": { "type": "string", "maxLength": 10 },
+        "address": { "type": "string", "maxLength": 300 },
+        "allergies": { "type": "string", "maxLength": 400 },
+        "medicalNotes": { "type": "string", "maxLength": 1000 },
+        "emergencyContact": { "type": "string", "maxLength": 150 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "fullName", "phone", "patientEmail", "gender", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Scheduled dental chair appointment with reminder tracking.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "patientPhone": { "type": "string", "maxLength": 30 },
+        "patientEmail": { "type": "string", "maxLength": 200 },
+        "chairNumber": { "type": "string", "maxLength": 20 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "time": { "type": "string", "minLength": 4, "maxLength": 12 },
+        "durationMinutes": { "type": "number" },
+        "procedure": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "status": { "type": "string", "enum": ["scheduled", "confirmed", "in-chair", "completed", "cancelled", "no-show"] },
+        "notes": { "type": "string", "maxLength": 800 },
+        "reminderSent": { "type": "boolean" },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "patientId", "patientName", "patientEmail", "date", "time", "durationMinutes", "procedure", "status", "reminderSent", "createdBy", "createdAt", "updatedAt"]
+    },
+    "TreatmentRecord": {
+      "title": "TreatmentRecord",
+      "description": "Clinical procedure and tooth charting record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "patientEmail": { "type": "string", "maxLength": 200 },
+        "toothNumber": { "type": "string", "minLength": 1, "maxLength": 20 },
+        "surface": { "type": "string", "maxLength": 40 },
+        "diagnosis": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "procedure": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "notes": { "type": "string", "maxLength": 1200 },
+        "fee": { "type": "number" },
+        "status": { "type": "string", "enum": ["planned", "in-progress", "completed"] },
+        "performedDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "dentistName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "patientId", "patientName", "patientEmail", "toothNumber", "diagnosis", "procedure", "fee", "status", "performedDate", "dentistName", "createdBy", "createdAt", "updatedAt"]
+    },
+    "PaymentPlan": {
+      "title": "PaymentPlan",
+      "description": "Installment and money plan for dental treatment.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "patientEmail": { "type": "string", "maxLength": 200 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "totalAmount": { "type": "number" },
+        "downPayment": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "installmentCount": { "type": "number" },
+        "paidInstallments": { "type": "number" },
+        "installmentAmount": { "type": "number" },
+        "frequency": { "type": "string", "enum": ["weekly", "biweekly", "monthly"] },
+        "nextDueDate": { "type": "string", "maxLength": 20 },
+        "status": { "type": "string", "enum": ["active", "completed", "overdue", "paused"] },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "patientId", "patientName", "patientEmail", "title", "totalAmount", "downPayment", "paidAmount", "installmentCount", "paidInstallments", "installmentAmount", "frequency", "status", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Bill": {
+      "title": "Bill",
+      "description": "Patient invoice and payment tracking record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "invoiceNumber": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "patientEmail": { "type": "string", "maxLength": 200 },
+        "planId": { "type": "string", "maxLength": 128 },
+        "itemsSummary": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "tax": { "type": "number" },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "card", "upi", "bank-transfer", "insurance"] },
+        "status": { "type": "string", "enum": ["unpaid", "partial", "paid", "overdue"] },
+        "issuedDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "dueDate": { "type": "string", "maxLength": 20 },
+        "notes": { "type": "string", "maxLength": 600 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "invoiceNumber", "patientId", "patientName", "patientEmail", "itemsSummary", "subtotal", "discount", "tax", "totalAmount", "paidAmount", "paymentMethod", "status", "issuedDate", "createdBy", "createdAt", "updatedAt"]
+    },
+    "Prescription": {
+      "title": "Prescription",
+      "description": "Digital dental prescription issued to a patient.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "rxNumber": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "patientEmail": { "type": "string", "maxLength": 200 },
+        "patientAge": { "type": "string", "maxLength": 20 },
+        "diagnosis": { "type": "string", "minLength": 1, "maxLength": 300 },
+        "medications": { "type": "array" },
+        "advice": { "type": "string", "maxLength": 800 },
+        "followUpDate": { "type": "string", "maxLength": 20 },
+        "dentistName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "dentistRegNo": { "type": "string", "maxLength": 60 },
+        "issuedDate": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "rxNumber", "patientId", "patientName", "patientEmail", "diagnosis", "medications", "dentistName", "issuedDate", "createdBy", "createdAt", "updatedAt"]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Dental clinic consumable, instrument, or medication stock item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "category": { "type": "string", "enum": ["consumables", "anesthetics", "instruments", "prosthetics", "ppe", "medications"] },
+        "quantity": { "type": "number" },
+        "unit": { "type": "string", "minLength": 1, "maxLength": 30 },
+        "minThreshold": { "type": "number" },
+        "unitCost": { "type": "number" },
+        "supplier": { "type": "string", "maxLength": 120 },
+        "expiryDate": { "type": "string", "maxLength": 20 },
+        "batchNumber": { "type": "string", "maxLength": 60 },
+        "lastRestocked": { "type": "string", "maxLength": 20 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sku", "name", "category", "quantity", "unit", "minThreshold", "unitCost", "createdBy", "createdAt", "updatedAt"]
+    },
+    "SmsReminder": {
+      "title": "SmsReminder",
+      "description": "Automated or manual SMS/WhatsApp reminder record.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "patientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "patientPhone": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "patientEmail": { "type": "string", "maxLength": 200 },
+        "appointmentId": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "enum": ["appointment-24h", "appointment-2h", "payment-due", "follow-up", "rx-refill"] },
+        "message": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "scheduledFor": { "type": "string", "minLength": 8, "maxLength": 30 },
+        "status": { "type": "string", "enum": ["scheduled", "sent", "failed", "cancelled"] },
+        "channel": { "type": "string", "enum": ["sms", "whatsapp"] },
+        "providerSid": { "type": "string", "maxLength": 120 },
+        "sentAt": { "type": "string", "maxLength": 40 },
+        "createdBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "patientId", "patientName", "patientPhone", "patientEmail", "type", "message", "scheduledFor", "status", "channel", "createdBy", "createdAt", "updatedAt"]
+    },
+    "ClinicSettings": {
+      "title": "ClinicSettings",
+      "description": "Dental chamber profile and reminder template configuration.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "clinicName": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "dentistName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "regNumber": { "type": "string", "maxLength": 60 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "address": { "type": "string", "maxLength": 300 },
+        "currency": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "autoSms24h": { "type": "boolean" },
+        "autoSmsPayment": { "type": "boolean" },
+        "smsTemplateAppointment": { "type": "string", "maxLength": 400 },
+        "smsTemplatePayment": { "type": "string", "maxLength": 400 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "clinicName", "dentistName", "currency", "autoSms24h", "autoSmsPayment", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User account profiles keyed by Firebase Auth UID."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized clinic staff/admin UIDs."
+    },
+    "/patients/{patientId}": {
+      "schema": { "$ref": "#/entities/Patient" },
+      "description": "Patient demographic, medical alert, and portal link records."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Chair bookings and appointment lifecycle."
+    },
+    "/treatments/{treatmentId}": {
+      "schema": { "$ref": "#/entities/TreatmentRecord" },
+      "description": "Tooth-by-tooth treatment history and clinical notes."
+    },
+    "/paymentPlans/{planId}": {
+      "schema": { "$ref": "#/entities/PaymentPlan" },
+      "description": "Installment money plans linked to patients."
+    },
+    "/bills/{billId}": {
+      "schema": { "$ref": "#/entities/Bill" },
+      "description": "Invoices and payment status tracking."
+    },
+    "/prescriptions/{prescriptionId}": {
+      "schema": { "$ref": "#/entities/Prescription" },
+      "description": "Digital dental prescriptions."
+    },
+    "/inventory/{itemId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "Dental chamber supplies and stock levels."
+    },
+    "/smsReminders/{reminderId}": {
+      "schema": { "$ref": "#/entities/SmsReminder" },
+      "description": "Automated and manual SMS/WhatsApp reminder logs."
+    },
+    "/clinicSettings/{settingId}": {
+      "schema": { "$ref": "#/entities/ClinicSettings" },
+      "description": "Dental chamber preferences and SMS templates."
+    }
+  }
+}

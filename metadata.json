@@ -1,0 +1,6 @@
+{
+  "name": "Dentora Chamber",
+  "description": "Dental chamber practice management for patients, appointments, tooth charting, payment plans, billing, digital prescriptions, inventory, automated SMS reminders, and patient portal.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
